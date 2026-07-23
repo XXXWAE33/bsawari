@@ -1,0 +1,238 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ── Roles & users ───────────────────────────────────────────────────────────
+
+enum Role {
+  VENDOR
+  ADMIN
+  RIDER
+}
+
+enum UserStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+}
+
+model User {
+  id           String     @id @default(cuid())
+  name         String
+  email        String     @unique
+  phone        String? // +977 mobile
+  passwordHash String
+  role         Role       @default(VENDOR)
+  status       UserStatus @default(PENDING)
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  vendorProfile VendorProfile?
+  riderProfile  RiderProfile?
+  ordersCreated Order[]        @relation("OrderCreatedBy")
+  statusEvents  StatusEvent[]
+
+  @@index([role, status])
+}
+
+// ── Vendor ──────────────────────────────────────────────────────────────────
+
+model VendorProfile {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  shopName    String
+  slug        String   @unique
+  description String   @default("")
+  logoUrl     String?
+  phone       String?
+  // Nepali address chain
+  province     String?
+  district     String?
+  municipality String?
+  wardNo       Int?
+  tole         String?
+  // Pickup coordinates (geocoded or set manually)
+  pickupLat Float?
+  pickupLng Float?
+  isVerified Boolean  @default(false)
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  products Product[]
+  orders   Order[]
+
+  @@index([isVerified])
+}
+
+// ── Rider ───────────────────────────────────────────────────────────────────
+
+enum VehicleType {
+  MOTORCYCLE
+  BICYCLE
+  VAN
+  TRUCK
+}
+
+model RiderProfile {
+  id          String      @id @default(cuid())
+  userId      String      @unique
+  vehicleType VehicleType @default(MOTORCYCLE)
+  isActive    Boolean     @default(true)
+  currentLat  Float?
+  currentLng  Float?
+  lastSeenAt  DateTime?
+  createdAt   DateTime    @default(now())
+  updatedAt   DateTime    @updatedAt
+
+  user        User         @relation(fields: [userId], references: [id], onDelete: Cascade)
+  assignments Assignment[]
+
+  @@index([isActive])
+}
+
+// ── Catalogue ───────────────────────────────────────────────────────────────
+
+model Category {
+  id        String   @id @default(cuid())
+  name      String   @unique
+  slug      String   @unique
+  createdAt DateTime @default(now())
+
+  products Product[]
+}
+
+enum ProductStatus {
+  PENDING_APPROVAL
+  APPROVED
+  REJECTED
+}
+
+model Product {
+  id              String        @id @default(cuid())
+  vendorId        String
+  categoryId      String?
+  name            String
+  slug            String        @unique
+  description     String
+  imageUrls       String[]      @default([])
+  priceNPR        Int // whole rupees, no decimals
+  stock           Int           @default(0)
+  unit            String? // e.g. "per kg", "per piece", "per dozen"
+  status          ProductStatus @default(PENDING_APPROVAL)
+  rejectionReason String?
+  createdAt       DateTime      @default(now())
+  updatedAt       DateTime      @updatedAt
+
+  vendor     VendorProfile @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  category   Category?     @relation(fields: [categoryId], references: [id], onDelete: SetNull)
+  orderItems OrderItem[]
+
+  @@index([vendorId])
+  @@index([categoryId])
+  @@index([status, updatedAt])
+}
+
+// ── Orders & delivery lifecycle ────────────────────────────────────────────
+
+enum OrderStatus {
+  ORDERED
+  ASSIGNED
+  PICKED_UP
+  EN_ROUTE
+  DELIVERED
+  FAILED
+  RETURNED
+}
+
+enum PaymentType {
+  COD
+  ESEWA
+  KHALTI
+}
+
+model Order {
+  id            String      @id @default(cuid())
+  orderNo       String      @unique // human-friendly, e.g. BSW-2407
+  vendorId      String
+  createdById   String
+  customerName  String
+  customerPhone String
+  // Drop-off address (Nepali chain)
+  province     String
+  district     String
+  municipality String
+  wardNo       Int
+  tole         String?
+  addressNote  String?
+  // Geocoded coordinates
+  pickupLat Float?
+  pickupLng Float?
+  dropLat   Float?
+  dropLng   Float?
+  paymentType      PaymentType @default(COD)
+  amountNPR        Int
+  status           OrderStatus @default(ORDERED)
+  deliveryProofUrl String?
+  trackingToken    String      @unique @default(cuid()) // public tracking link
+  createdAt        DateTime    @default(now())
+  updatedAt        DateTime    @updatedAt
+
+  vendor     VendorProfile @relation(fields: [vendorId], references: [id], onDelete: Restrict)
+  createdBy  User          @relation("OrderCreatedBy", fields: [createdById], references: [id])
+  items      OrderItem[]
+  assignment Assignment?
+  events     StatusEvent[]
+
+  @@index([vendorId, status])
+  @@index([status, updatedAt])
+}
+
+model OrderItem {
+  id           String @id @default(cuid())
+  orderId      String
+  productId    String
+  quantity     Int    @default(1)
+  unitPriceNPR Int // snapshot of the price at order time
+
+  order   Order   @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  product Product @relation(fields: [productId], references: [id], onDelete: Restrict)
+
+  @@index([orderId])
+  @@index([productId])
+}
+
+model Assignment {
+  id         String    @id @default(cuid())
+  orderId    String    @unique
+  riderId    String
+  assignedAt DateTime  @default(now())
+  acceptedAt DateTime?
+
+  order Order        @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  rider RiderProfile @relation(fields: [riderId], references: [id], onDelete: Restrict)
+
+  @@index([riderId])
+}
+
+/// The shared timeline — every status change is appended here and streamed
+/// live to vendor, admin and rider views. Single source of truth.
+model StatusEvent {
+  id          String      @id @default(cuid())
+  orderId     String
+  status      OrderStatus
+  changedById String
+  note        String?
+  createdAt   DateTime    @default(now())
+
+  order     Order @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  changedBy User  @relation(fields: [changedById], references: [id])
+
+  @@index([orderId, createdAt])
+  @@index([createdAt])
+}

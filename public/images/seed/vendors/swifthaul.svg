@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 480" role="img" aria-label="SwiftHaul Logistics logo">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#143D2C"/><stop offset="1" stop-color="#0A1A13"/>
+    </linearGradient>
+  </defs>
+  <rect width="480" height="480" rx="57.599999999999994" fill="url(#bg)"/>
+  <circle cx="240" cy="240" r="163.20000000000002" fill="none" stroke="#C9A961" stroke-width="3" opacity="0.85"/>
+  <circle cx="240" cy="240" r="192" fill="none" stroke="#1FA971" stroke-width="1.5" stroke-dasharray="3 10" opacity="0.6"/>
+  <text x="240" y="278" text-anchor="middle" fill="#F7F5F0"
+    font-family="Georgia, serif" font-size="110" letter-spacing="6">SH</text>
+</svg>

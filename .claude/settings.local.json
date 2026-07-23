@@ -1,0 +1,13 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell($env:Path = [Environment]::GetEnvironmentVariable\\('Path','Machine'\\) + ';' + [Environment]::GetEnvironmentVariable\\('Path','User'\\); node --version; npm --version)",
+      "PowerShell(Get-ChildItem \"C:\\\\Users\\\\BEN DOVER\\\\bsawari\\\\scaffold\" -Force | ForEach-Object { Move-Item $_.FullName \"C:\\\\Users\\\\BEN DOVER\\\\bsawari\\\\\" -Force }; Remove-Item \"C:\\\\Users\\\\BEN DOVER\\\\bsawari\\\\scaffold\" -Force; Get-ChildItem \"C:\\\\Users\\\\BEN DOVER\\\\bsawari\" -Force | Select-Object Name)",
+      "PowerShell($env:PGPASSWORD='postgres'; & \"C:\\\\Program Files\\\\PostgreSQL\\\\17\\\\bin\\\\psql.exe\" -U postgres -h localhost -c \"SELECT version\\(\\);\")",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(npm ls *)"
+    ]
+  }
+}

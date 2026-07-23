@@ -1,0 +1,427 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+/* ───────────────────────────────────────────────────────────────────────────
+   bSawari design tokens — deep-green luxury
+   Brand spine: deep forest green. Emerald for precious CTAs. Champagne gold
+   used like jewellery: hairlines, icon strokes, hover sweeps — never fills.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@theme inline {
+  /* semantic colors (shadcn contract) */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* brand palette (stable across themes unless overridden) */
+  --color-brand: var(--brand);
+  --color-brand-foreground: var(--brand-foreground);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-deep: #0f2e22;
+  --color-pine: #143d2c;
+  --color-ink: #0a1a13;
+  --color-bone: #f7f5f0;
+  --color-emerald-brand: #1fa971;
+  --color-jade: #10b981;
+
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* typography — sans-serif throughout (operational dashboard aesthetic) */
+  --font-sans: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-manrope), var(--font-jakarta), ui-sans-serif, sans-serif;
+  --font-heading: var(--font-manrope), var(--font-jakarta), ui-sans-serif, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  /* modular type scale (1.25) for editorial display sizes */
+  --text-display-sm: 1.953rem;
+  --text-display-sm--line-height: 1.15;
+  --text-display-md: 2.441rem;
+  --text-display-md--line-height: 1.12;
+  --text-display-lg: 3.052rem;
+  --text-display-lg--line-height: 1.08;
+  --text-display-xl: 3.815rem;
+  --text-display-xl--line-height: 1.05;
+  --text-display-2xl: 4.768rem;
+  --text-display-2xl--line-height: 1.03;
+
+  /* radii */
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+
+  /* layered depth */
+  --shadow-soft: 0 1px 2px rgb(15 46 34 / 0.05), 0 4px 16px rgb(15 46 34 / 0.06);
+  --shadow-lift: 0 2px 4px rgb(15 46 34 / 0.06), 0 12px 32px rgb(15 46 34 / 0.12);
+  --shadow-deep: 0 4px 8px rgb(10 26 19 / 0.18), 0 24px 64px rgb(10 26 19 / 0.32);
+
+  /* motion */
+  --animate-shimmer: shimmer 1.8s ease-in-out infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+
+  --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+:root {
+  /* light — warm bone surfaces, deep forest ink */
+  --background: #f7f5f0;
+  --foreground: #1e2722;
+  --card: #fffdf9;
+  --card-foreground: #1e2722;
+  --popover: #fffdf9;
+  --popover-foreground: #1e2722;
+  --primary: #0f2e22;
+  --primary-foreground: #f7f5f0;
+  --secondary: #e9e4d7;
+  --secondary-foreground: #143d2c;
+  --muted: #edeadf;
+  --muted-foreground: #5d6a60;
+  --accent: #dcefe5;
+  --accent-foreground: #0f2e22;
+  --destructive: #b3372c;
+  --border: #e1dbcc;
+  --input: #e1dbcc;
+  --ring: #1fa971;
+
+  --brand: #1fa971;
+  --brand-foreground: #ffffff;
+  --gold: #c9a961;
+  --gold-foreground: #3b3219;
+
+  --chart-1: #0f2e22;
+  --chart-2: #1fa971;
+  --chart-3: #c9a961;
+  --chart-4: #5d8a76;
+  --chart-5: #93b8a5;
+
+  --radius: 0.625rem;
+
+  --sidebar: #f1eee6;
+  --sidebar-foreground: #1e2722;
+  --sidebar-primary: #0f2e22;
+  --sidebar-primary-foreground: #f7f5f0;
+  --sidebar-accent: #e3ddcf;
+  --sidebar-accent-foreground: #0f2e22;
+  --sidebar-border: #e1dbcc;
+  --sidebar-ring: #1fa971;
+
+  /* surfaces */
+  --glass-bg: rgb(255 253 249 / 0.72);
+  --glass-border: rgb(15 46 34 / 0.08);
+  --glass-glow: inset 0 1px 0 rgb(255 255 255 / 0.6);
+}
+
+.dark {
+  /* dark — green-tinted near-black, first-class citizen */
+  --background: #0a1a13;
+  --foreground: #eceee8;
+  --card: #102219;
+  --card-foreground: #eceee8;
+  --popover: #122620;
+  --popover-foreground: #eceee8;
+  --primary: #1fa971;
+  --primary-foreground: #051209;
+  --secondary: #183326;
+  --secondary-foreground: #d9e6dc;
+  --muted: #142920;
+  --muted-foreground: #94a99b;
+  --accent: #1a3a2b;
+  --accent-foreground: #dff3ea;
+  --destructive: #e2594c;
+  --border: rgb(247 245 240 / 0.1);
+  --input: rgb(247 245 240 / 0.14);
+  --ring: #10b981;
+
+  --brand: #10b981;
+  --brand-foreground: #051209;
+  --gold: #c9a961;
+  --gold-foreground: #0a1a13;
+
+  --chart-1: #93b8a5;
+  --chart-2: #10b981;
+  --chart-3: #c9a961;
+  --chart-4: #5d8a76;
+  --chart-5: #2e5443;
+
+  --sidebar: #0d1f16;
+  --sidebar-foreground: #eceee8;
+  --sidebar-primary: #10b981;
+  --sidebar-primary-foreground: #051209;
+  --sidebar-accent: #1a3a2b;
+  --sidebar-accent-foreground: #dff3ea;
+  --sidebar-border: rgb(247 245 240 / 0.08);
+  --sidebar-ring: #10b981;
+
+  --glass-bg: rgb(16 34 25 / 0.6);
+  --glass-border: rgb(247 245 240 / 0.1);
+  --glass-glow: inset 0 1px 0 rgb(247 245 240 / 0.06);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  /* display text is bold Manrope with tight tracking */
+  .font-display {
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01" on;
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--gold-foreground);
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+}
+
+/* ── editorial prose (blog/markdown) ────────────────────────────────────── */
+
+@layer components {
+  .prose-bsawari {
+    @apply text-[1.04rem] leading-[1.8] text-foreground/90;
+  }
+  .prose-bsawari h2 {
+    @apply mt-10 mb-4 font-display text-display-sm;
+  }
+  .prose-bsawari h3 {
+    @apply mt-8 mb-3 font-display text-xl;
+  }
+  .prose-bsawari p {
+    @apply my-5;
+  }
+  .prose-bsawari a {
+    @apply font-medium text-foreground underline decoration-[var(--gold)] decoration-1 underline-offset-4 hover:decoration-2;
+  }
+  .prose-bsawari strong {
+    @apply font-semibold text-foreground;
+  }
+  .prose-bsawari ul {
+    @apply my-5 list-disc space-y-2 pl-6 marker:text-gold;
+  }
+  .prose-bsawari ol {
+    @apply my-5 list-decimal space-y-2 pl-6 marker:font-display marker:text-gold;
+  }
+  .prose-bsawari blockquote {
+    @apply my-6 border-l-2 border-gold pl-5 font-display text-lg italic text-muted-foreground;
+  }
+  .prose-bsawari hr {
+    @apply my-10 border-border;
+  }
+  .prose-bsawari code {
+    @apply rounded bg-muted px-1.5 py-0.5 font-mono text-[0.9em];
+  }
+  .prose-bsawari table {
+    @apply my-6 w-full border-collapse text-sm;
+  }
+  .prose-bsawari th {
+    @apply border-b-2 border-border px-3 py-2 text-left font-semibold;
+  }
+  .prose-bsawari td {
+    @apply border-b border-border px-3 py-2;
+  }
+}
+
+/* ── surface & depth utilities ──────────────────────────────────────────── */
+
+@utility glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-glow), var(--shadow-soft);
+}
+
+/* fine champagne hairline, used like jewellery */
+@utility hairline-b {
+  border-bottom: 1px solid
+    color-mix(in srgb, var(--gold) 45%, transparent);
+}
+@utility hairline-t {
+  border-top: 1px solid color-mix(in srgb, var(--gold) 45%, transparent);
+}
+
+/* subtle film grain for dark editorial sections */
+@utility grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* gold underline sweep for links & nav (animates in from the left) */
+@utility sweep-underline {
+  position: relative;
+}
+.sweep-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -2px;
+  height: 1px;
+  width: 100%;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.35s var(--ease-luxe);
+}
+.sweep-underline:hover::after,
+.sweep-underline:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* card lift on hover — transform/opacity only, 60fps */
+@utility lift {
+  transition:
+    transform 0.35s var(--ease-luxe),
+    box-shadow 0.35s var(--ease-luxe);
+}
+.lift:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lift);
+}
+
+/* green-tinted skeleton shimmer */
+@utility shimmer {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--brand) 8%, var(--muted));
+}
+.shimmer::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--brand) 10%, transparent),
+    transparent
+  );
+  animation: shimmer-sweep 1.6s ease-in-out infinite;
+}
+
+@keyframes shimmer-sweep {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes shimmer {
+  0%,
+  100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* travels an element along its offset-path (hero journey marker) */
+@keyframes journey {
+  0% {
+    offset-distance: 0%;
+  }
+  88% {
+    offset-distance: 100%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@utility animate-journey {
+  animation: journey 11s cubic-bezier(0.45, 0.05, 0.55, 0.95) 2s infinite;
+}
+
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.8;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+/* respect users who prefer reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

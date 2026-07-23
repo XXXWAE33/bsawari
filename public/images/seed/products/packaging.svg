@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Packaging">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0F2E22"/><stop offset="1" stop-color="#0A1A13"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.42" r="0.55">
+      <stop offset="0" stop-color="#1FA971" stop-opacity="0.16"/>
+      <stop offset="1" stop-color="#1FA971" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#bg)"/>
+  <g stroke="#F7F5F0" stroke-width="1" opacity="0.05">
+    <line x1="100" y1="0" x2="100" y2="900"/><line x1="200" y1="0" x2="200" y2="900"/><line x1="300" y1="0" x2="300" y2="900"/><line x1="400" y1="0" x2="400" y2="900"/><line x1="500" y1="0" x2="500" y2="900"/><line x1="600" y1="0" x2="600" y2="900"/><line x1="700" y1="0" x2="700" y2="900"/><line x1="800" y1="0" x2="800" y2="900"/><line x1="900" y1="0" x2="900" y2="900"/><line x1="1000" y1="0" x2="1000" y2="900"/><line x1="1100" y1="0" x2="1100" y2="900"/>
+    <line x1="0" y1="100" x2="1200" y2="100"/><line x1="0" y1="200" x2="1200" y2="200"/><line x1="0" y1="300" x2="1200" y2="300"/><line x1="0" y1="400" x2="1200" y2="400"/><line x1="0" y1="500" x2="1200" y2="500"/><line x1="0" y1="600" x2="1200" y2="600"/><line x1="0" y1="700" x2="1200" y2="700"/><line x1="0" y1="800" x2="1200" y2="800"/>
+  </g>
+  <rect width="1200" height="900" fill="url(#glow)"/>
+  
+  <path d="M 96 738 C 360 585, 660 855, 1104 666"
+    fill="none" stroke="#C9A961" stroke-width="2" stroke-dasharray="2 8" stroke-linecap="round" opacity="0.55"/>
+  <circle cx="96" cy="738" r="5" fill="none" stroke="#C9A961" stroke-width="2" opacity="0.7"/>
+  <circle cx="1104" cy="666" r="5" fill="#1FA971" opacity="0.9"/>
+  <g transform="translate(432, 240) scale(7)"
+     fill="none" stroke="#C9A961" stroke-width="2" stroke-linejoin="round" stroke-linecap="round">
+    
+    <path d="M24 6 L42 15 L42 33 L24 42 L6 33 L6 15 Z"/>
+    <path d="M6 15 L24 24 L42 15"/><line x1="24" y1="24" x2="24" y2="42"/>
+    <path d="M15 10.5 L33 19.5"/>
+  </g>
+  <text x="600" y="804" text-anchor="middle" fill="#F7F5F0" opacity="0.85"
+    font-family="Georgia, serif" font-size="44" letter-spacing="10">PACKAGING</text>
+  <line x1="540" y1="836" x2="660" y2="836" stroke="#C9A961" stroke-width="1.5" opacity="0.8"/>
+</svg>
